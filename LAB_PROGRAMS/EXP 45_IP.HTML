@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Income Tax Calculator</title>
+<style>
+body{font-family:Arial;background:#eef5ff;margin:20px}
+header{background:#174d80;color:white;text-align:center;padding:20px}
+section{background:white;padding:15px;margin:12px}
+input,button{padding:9px;margin:6px}
+button{background:#174d80;color:white}
+</style>
+</head>
+<body>
+<header><h1>Employee Income Tax Calculator</h1></header>
+
+<section><h2>Admin Login</h2>
+<input placeholder="Admin Name">
+<input type="password" placeholder="Password">
+<button>Login</button>
+<p>Admin can update tax fields and calculation rules.</p>
+</section>
+
+<section><h2>Employee Login</h2>
+<input placeholder="Employee Email">
+<input type="password" placeholder="Password">
+<button>Login</button></section>
+
+<section><h2>Enter Salary Details</h2>
+<input id="salary" type="number" placeholder="Monthly Gross Salary">
+<input id="hra" type="number" placeholder="Monthly HRA">
+<input id="pension" type="number" placeholder="Monthly Pension">
+<input id="health" type="number" placeholder="Monthly Health Insurance">
+<button onclick="calculateTax()">Calculate Tax</button>
+<p id="result"></p>
+</section>
+
+<script>
+function calculateTax(){
+let salary=Number(document.getElementById("salary").value);
+let hra=Number(document.getElementById("hra").value);
+let pension=Number(document.getElementById("pension").value);
+let health=Number(document.getElementById("health").value);
+
+let gross=salary*12;
+let pensionDeduction=Math.min(pension*12,150000);
+let taxable=gross-(hra*12)-50000-
+pensionDeduction-(health*12);
+taxable=Math.max(0,taxable);
+
+let tax=0;
+if(taxable<500000){
+tax=0;
+}
+else if(taxable<=1000000){
+tax=12500+(taxable-500000)*0.20;
+}
+else{
+tax=112500+(taxable-1000000)*0.30;
+}
+
+let net=gross-tax;
+
+document.getElementById("result").innerText=
+"Annual Gross Salary: Rs."+gross+
+"\nNet Taxable Income: Rs."+taxable+
+"\nIncome Tax: Rs."+tax.toFixed(2)+
+"\nNet Income After Tax: Rs."+net.toFixed(2);
+}
+</script>
+</body>
+</html>

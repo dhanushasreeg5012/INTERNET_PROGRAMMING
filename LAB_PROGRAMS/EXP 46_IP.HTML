@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Phone Bill Payment</title>
+<style>
+body{font-family:Arial;background:#eff5ff;margin:20px}
+header{background:#174d80;color:white;text-align:center;padding:20px}
+section{background:white;padding:15px;margin:12px}
+input,select,button{padding:9px;margin:6px}
+button{background:#174d80;color:white}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Online Phone Bill Payment</h1>
+<p>Pay Your Monthly Phone Bill Easily</p>
+</header>
+
+<section>
+<h2>Admin Login</h2>
+<input placeholder="Admin Username">
+<input type="password" placeholder="Password">
+<button>Login</button>
+<p>Admin can update monthly bills and payment due dates.</p>
+</section>
+
+<section>
+<h2>Customer Registration</h2>
+<input placeholder="Customer Name">
+<input placeholder="Phone Number">
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+<button>Register</button>
+</section>
+
+<section>
+<h2>Customer Login</h2>
+<input placeholder="Phone Number">
+<input type="password" placeholder="Password">
+<button>Login</button>
+</section>
+
+<section>
+<h2>Phone Bill Details</h2>
+<input id="amount" type="number" placeholder="Bill Amount">
+<label>Payment Due Date:</label>
+<input id="due" type="date">
+<label>Payment Date:</label>
+<input id="paid" type="date">
+
+<button onclick="calculate()">Calculate Bill</button>
+<p id="result"></p>
+</section>
+
+<section>
+<h2>Payment Details</h2>
+<select id="method">
+<option>Credit Card</option>
+<option>Debit Card</option>
+<option>Net Banking</option>
+<option>Mobile Wallet</option>
+</select>
+<button onclick="pay()">Pay Bill</button>
+<p id="payment"></p>
+</section>
+
+<script>
+let total=0;
+
+function calculate(){
+let amount=Number(document.getElementById("amount").value);
+let due=new Date(document.getElementById("due").value);
+let paid=new Date(document.getElementById("paid").value);
+
+if(!amount || isNaN(due.getTime()) || isNaN(paid.getTime())){
+document.getElementById("result").innerText=
+"Please enter valid bill details.";
+return;
+}
+
+let days=Math.max(0,Math.floor((paid-due)/86400000));
+let fine=days*10;
+total=amount+fine;
+
+document.getElementById("result").innerText=
+"Bill Amount: Rs."+amount+
+"\nLate Days: "+days+
+"\nFine: Rs."+fine+
+"\nTotal Amount: Rs."+total;
+}
+
+function pay(){
+if(total<=0){
+document.getElementById("payment").innerText=
+"Please calculate the bill first.";
+return;
+}
+document.getElementById("payment").innerText=
+"Payment request submitted using "+method.value+
+". Total Amount: Rs."+total;
+}
+</script>
+
+</body>
+</html>

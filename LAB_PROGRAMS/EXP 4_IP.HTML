@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Train Reservation</title>
+<style>
+body { font-family: Arial; text-align: center; background: #eef2f5; }
+.box { background: white; padding: 20px; margin: 30px auto; width: 320px; }
+input, select, button { padding: 10px; margin: 7px; }
+</style>
+</head>
+<body>
+<h1>Online Train Reservation</h1>
+<div class="box">
+<input id="name" placeholder="Passenger Name"><br>
+<input id="from" placeholder="From Station"><br>
+<input id="to" placeholder="To Station"><br>
+<input id="date" type="date"><br>
+<select id="class">
+<option value="500">Sleeper - Rs.500</option>
+<option value="1000">AC 3 Tier - Rs.1000</option>
+<option value="1500">AC 2 Tier - Rs.1500</option>
+</select><br>
+<input id="seats" type="number" min="1" value="1" placeholder="Passengers"><br>
+<button onclick="book()">Reserve Ticket</button>
+<p id="result"></p>
+</div>
+<script>
+function book() {
+let name = document.getElementById("name").value;
+let from = document.getElementById("from").value;
+let to = document.getElementById("to").value;
+let date = document.getElementById("date").value;
+let price = Number(document.getElementById("class").value);
+let seats = Number(document.getElementById("seats").value);
+
+if (!name || !from || !to || !date || seats < 1) {
+alert("Enter all details");
+return;
+}
+let pnr = Math.floor(1000000000 + Math.random() * 9000000000);
+document.getElementById("result").innerHTML =
+"Reservation Successful!" +
+"<br>Passenger: " + name +
+"<br>Route: " + from + " to " + to +
+"<br>PNR: " + pnr +
+"<br>Total Fare: Rs." + price * seats;
+}
+</script>
+</body>
+</html>

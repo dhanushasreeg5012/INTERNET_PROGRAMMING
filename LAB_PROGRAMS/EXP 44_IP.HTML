@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Painting Review Website</title>
+<style>
+body{font-family:Arial;background:#f8f1ff;margin:20px}
+header{background:#623c85;color:white;text-align:center;padding:20px}
+section{background:white;padding:15px;margin:12px}
+input,select,button,textarea{padding:9px;margin:6px}
+button{background:#623c85;color:white}
+</style>
+</head>
+<body>
+<header><h1>Painting Rating and Review</h1>
+<p>Discover and Review Paintings</p></header>
+
+<section><h2>Admin Login</h2>
+<input placeholder="Admin Name">
+<input type="password" placeholder="Password">
+<button>Login</button>
+<p>Admin can upload paintings and manage reviews.</p></section>
+
+<section><h2>Painting Owner Registration</h2>
+<input placeholder="Owner Name">
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+<button>Register</button></section>
+
+<section><h2>Upload Painting</h2>
+<input id="painting" placeholder="Painting Name">
+<input type="file" accept="image/*">
+<select><option>1 Day Package</option>
+<option>7 Days Package</option>
+<option>30 Days Package</option></select>
+<button onclick="upload()">Upload Painting</button>
+<p id="uploadResult"></p></section>
+
+<section><h2>Customer Login</h2>
+<input placeholder="Customer Email">
+<button>Login</button></section>
+
+<section><h2>Customer Rating and Review</h2>
+<input id="customer" placeholder="Customer Name">
+<select id="rating">
+<option value="5">5 Stars</option>
+<option value="4">4 Stars</option>
+<option value="3">3 Stars</option>
+<option value="2">2 Stars</option>
+<option value="1">1 Star</option>
+</select>
+<textarea id="review" placeholder="Write your review"></textarea>
+<button onclick="submitReview()">Submit Review</button>
+<p id="reviewResult"></p>
+<p id="average"></p>
+</section>
+
+<script>
+let ratings=[];
+function upload(){
+document.getElementById("uploadResult").innerText=
+painting.value+" uploaded successfully.";
+}
+function submitReview(){
+let r=Number(rating.value);
+ratings.push(r);
+let avg=ratings.reduce((a,b)=>a+b,0)/ratings.length;
+document.getElementById("reviewResult").innerText=
+customer.value+" submitted: "+review.value;
+document.getElementById("average").innerText=
+"Average Rating: "+avg.toFixed(1)+"/5";
+}
+</script>
+</body>
+</html>

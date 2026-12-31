@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Digital Recipe Book</title>
+<style>
+body{font-family:Arial;background:#fff8ed;margin:20px}
+header{background:#a34b20;color:white;text-align:center;padding:20px}
+section{background:white;padding:15px;margin:12px}
+input,select,button,textarea{padding:9px;margin:6px}
+button{background:#a34b20;color:white}
+</style>
+</head>
+<body>
+<header><h1>My Digital Recipe Book</h1>
+<p>Discover and Share Delicious Recipes</p></header>
+
+<section><h2>Recipe Categories</h2>
+<p>Breakfast | Lunch | Dinner | Desserts | Vegetarian</p></section>
+
+<section><h2>Search Recipes</h2>
+<input id="search" placeholder="Enter recipe name">
+<button onclick="searchRecipe()">Search</button>
+<p id="searchResult"></p></section>
+
+<section><h2>Popular Recipe: Vegetable Biryani</h2>
+<p>Preparation Time: 30 Minutes</p>
+<p>Servings: 2</p>
+<h3>Ingredients</h3>
+<ul><li>Rice - 1 cup</li><li>Vegetables - 1 cup</li>
+<li>Oil - 2 spoons</li><li>Spices - Required amount</li></ul>
+<h3>Cooking Instructions</h3>
+<p>1. Wash and cook the rice.</p>
+<p>2. Fry vegetables with spices.</p>
+<p>3. Mix rice and vegetables.</p>
+<p>4. Cook for 10 minutes and serve.</p></section>
+
+<section><h2>Submit Your Recipe</h2>
+<input id="recipe" placeholder="Recipe Name">
+<textarea placeholder="Ingredients and Instructions"></textarea>
+<button onclick="submitRecipe()">Submit</button>
+<p id="recipeResult"></p></section>
+
+<section><h2>Rating and Comments</h2>
+<select id="rating"><option>5 Stars</option>
+<option>4 Stars</option><option>3 Stars</option></select>
+<textarea id="comment" placeholder="Write your comment"></textarea>
+<button onclick="review()">Submit Review</button>
+<p id="reviewResult"></p></section>
+
+<section><h2>Shopping List</h2>
+<input id="ingredient" placeholder="Enter Ingredient">
+<button onclick="addItem()">Add</button>
+<ul id="list"></ul></section>
+
+<section><h2>Meal Planner</h2>
+<input type="date">
+<select><option>Breakfast</option>
+<option>Lunch</option><option>Dinner</option></select>
+<input placeholder="Recipe Name">
+<button>Plan Meal</button></section>
+
+<script>
+function searchRecipe(){
+document.getElementById("searchResult").innerText=
+"Searching recipe: "+search.value;
+}
+function submitRecipe(){
+document.getElementById("recipeResult").innerText=
+recipe.value+" submitted successfully.";
+}
+function review(){
+document.getElementById("reviewResult").innerText=
+"Rating: "+rating.value+". Comment: "+comment.value;
+}
+function addItem(){
+let li=document.createElement("li");
+li.innerText=ingredient.value;
+document.getElementById("list").appendChild(li);
+}
+</script>
+</body>
+</html>

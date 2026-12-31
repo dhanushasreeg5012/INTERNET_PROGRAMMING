@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Online Placement Exam</title>
+<style>
+body{font-family:Arial;background:#edf3ff;margin:20px}
+header{background:#243e78;color:white;text-align:center;padding:20px}
+section{background:white;padding:15px;margin:12px}
+input,select,button{padding:9px;margin:6px}
+button{background:#243e78;color:white}
+</style>
+</head>
+<body>
+<header><h1>Online Placement Examination</h1></header>
+
+<section><h2>Admin Login</h2>
+<input placeholder="Admin Username">
+<input type="password" placeholder="Password">
+<button>Login</button>
+<h3>Exam Scheduling</h3>
+<input type="date">
+<input type="time">
+<button>Schedule Exam</button>
+<p>Admin can upload questions and publish results.</p>
+</section>
+
+<section><h2>Candidate Login</h2>
+<input id="candidate" placeholder="Candidate Name">
+<input type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="loginResult"></p></section>
+
+<section><h2>Placement Examination</h2>
+<p>1. Which language is used for web page structure?</p>
+<input type="radio" name="q1" value="HTML"> HTML
+<input type="radio" name="q1" value="Python"> Python
+
+<p>2. Which language is used for styling?</p>
+<input type="radio" name="q2" value="CSS"> CSS
+<input type="radio" name="q2" value="Java"> Java
+
+<p>3. Which language is used for web page interaction?</p>
+<input type="radio" name="q3" value="JavaScript"> JavaScript
+<input type="radio" name="q3" value="SQL"> SQL
+
+<button onclick="submitExam()">Submit Exam</button>
+<p id="result"></p>
+</section>
+
+<script>
+function login(){
+document.getElementById("loginResult").innerText=
+"Welcome "+candidate.value;
+}
+function submitExam(){
+let score=0;
+if(document.querySelector('input[name="q1"]:checked')?.value==="HTML")score++;
+if(document.querySelector('input[name="q2"]:checked')?.value==="CSS")score++;
+if(document.querySelector('input[name="q3"]:checked')?.value==="JavaScript")score++;
+let status=score>=2?"Pass":"Fail";
+document.getElementById("result").innerText=
+"Your Score: "+score+"/3. Result: "+status;
+}
+</script>
+</body>
+</html>

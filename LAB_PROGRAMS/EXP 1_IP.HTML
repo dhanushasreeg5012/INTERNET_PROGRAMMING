@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Library Management</title>
+<style>
+body { font-family: Arial; background: #eef2f5; text-align: center; }
+.box { background: white; padding: 20px; margin: 30px auto; width: 320px; }
+input, button { padding: 10px; margin: 6px; }
+</style>
+</head>
+<body>
+<h1>Library Management System</h1>
+<div class="box">
+<h3>Login</h3>
+<input id="user" placeholder="Username"><br>
+<input type="password" placeholder="Password"><br>
+<button onclick="login()">Login</button>
+<h3>Search Book</h3>
+<input id="book" placeholder="Enter book name">
+<button onclick="searchBook()">Search</button>
+<p id="result"></p>
+<h3>Book Details</h3>
+<p>Available Books: HTML, Java, Python</p>
+<button onclick="issue()">Issue Book</button>
+<p id="status"></p>
+</div>
+<script>
+function login() {
+alert("Login successful (Demo)");
+}
+function searchBook() {
+let b = document.getElementById("book").value;
+let books = ["HTML", "Java", "Python"];
+document.getElementById("result").innerHTML =
+books.includes(b) ? b + " is available" : "Book not found";
+}
+function issue() {
+document.getElementById("status").innerHTML =
+"Book issued successfully (Demo)";
+}
+</script>
+</body>
+</html>

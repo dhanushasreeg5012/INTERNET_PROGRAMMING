@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Electricity Bill Payment</title>
+<style>
+body{font-family:Arial;background:#eef5ff;margin:20px}
+header{background:#174d80;color:white;text-align:center;padding:20px}
+section{background:white;padding:15px;margin:12px}
+input,select,button{padding:9px;margin:6px}
+button{background:#174d80;color:white}
+</style>
+</head>
+<body>
+<header><h1>Electricity Bill Payment</h1></header>
+
+<section><h2>Admin Login</h2>
+<input placeholder="Admin Name">
+<input type="password" placeholder="Password">
+<button>Login</button></section>
+
+<section><h2>Customer Registration</h2>
+<input placeholder="Customer Name">
+<input placeholder="Consumer Number">
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+<button>Register</button></section>
+
+<section><h2>Calculate Electricity Bill</h2>
+<input id="units" type="number" placeholder="Units Consumed">
+<select id="type">
+<option value="domestic">Domestic</option>
+<option value="commercial">Commercial</option>
+</select>
+<input id="late" type="number" placeholder="Days After Due Date" value="0">
+<button onclick="calculate()">Calculate Bill</button>
+<p id="result"></p>
+</section>
+
+<section><h2>Payment</h2>
+<select id="method">
+<option>Credit Card</option>
+<option>Debit Card</option>
+<option>Net Banking</option>
+<option>Digital Wallet</option>
+</select>
+<button onclick="pay()">Pay Bill</button>
+<p id="payment"></p></section>
+
+<script>
+let bill=0;
+function calculate(){
+let u=Number(document.getElementById("units").value);
+let t=document.getElementById("type").value;
+let days=Number(document.getElementById("late").value);
+let rates=t==="domestic"?[1,2.5,4,6]:[2,4.5,6,7];
+let a=Math.min(u,100)*rates[0];
+if(u>100)a+=Math.min(u-100,100)*rates[1];
+if(u>200)a+=Math.min(u-200,300)*rates[2];
+if(u>500)a+=(u-500)*rates[3];
+let fine=days*10;
+bill=a+fine;
+document.getElementById("result").innerText=
+"Bill Amount: Rs."+a.toFixed(2)+
+" Fine: Rs."+fine+" Total: Rs."+bill.toFixed(2);
+}
+function pay(){
+document.getElementById("payment").innerText=
+"Payment request submitted using "+method.value+
+". Amount: Rs."+bill.toFixed(2);
+}
+</script>
+</body>
+</html>

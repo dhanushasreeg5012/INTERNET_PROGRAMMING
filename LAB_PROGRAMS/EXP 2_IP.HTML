@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hotel Booking</title>
+<style>
+body { font-family: Arial; text-align: center; background: #eef2f5; }
+.box { background: white; padding: 20px; margin: 30px auto; width: 330px; }
+input, select, button { padding: 10px; margin: 7px; }
+</style>
+</head>
+<body>
+<h1>Online Hotel Booking</h1>
+<div class="box">
+<h3>Book Your Room</h3>
+<input id="name" placeholder="Customer Name"><br>
+<input id="date" type="date"><br>
+<label>Number of Days</label><br>
+<input id="days" type="number" min="1" value="1"><br>
+<select id="room">
+<option value="1000">Single Room - Rs.1000</option>
+<option value="2000">Double Room - Rs.2000</option>
+<option value="3000">Deluxe Room - Rs.3000</option>
+<option value="5000">Suite Room - Rs.5000</option>
+</select><br>
+<button onclick="book()">Book Room</button>
+<p id="result"></p>
+</div>
+<script>
+function book() {
+let name = document.getElementById("name").value;
+let date = document.getElementById("date").value;
+let days = Number(document.getElementById("days").value);
+let price = Number(document.getElementById("room").value);
+
+if (!name || !date || days < 1) {
+alert("Enter all details correctly");
+return;
+}
+document.getElementById("result").innerHTML =
+"Booking Confirmed for " + name +
+"<br>Date: " + date +
+"<br>Total Amount: Rs." + price * days;
+}
+</script>
+</body>
+</html>

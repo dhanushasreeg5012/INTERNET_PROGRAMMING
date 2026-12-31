@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Flight Reservation</title>
+<style>
+body { font-family: Arial; text-align: center; background: #eef2f5; }
+.box { background: white; padding: 20px; margin: 30px auto; width: 320px; }
+input, select, button { padding: 10px; margin: 7px; }
+</style>
+</head>
+<body>
+<h1>Online Flight Reservation</h1>
+<div class="box">
+<input id="name" placeholder="Passenger Name"><br>
+<input id="from" placeholder="Departure City"><br>
+<input id="to" placeholder="Destination City"><br>
+<input id="date" type="date"><br>
+<select id="class">
+<option value="3000">Economy - Rs.3000</option>
+<option value="6000">Business - Rs.6000</option>
+<option value="10000">First Class - Rs.10000</option>
+</select><br>
+<input id="seats" type="number" min="1" value="1" placeholder="Passengers"><br>
+<button onclick="book()">Book Flight</button>
+<p id="result"></p>
+</div>
+<script>
+function book() {
+let name = document.getElementById("name").value;
+let from = document.getElementById("from").value;
+let to = document.getElementById("to").value;
+let date = document.getElementById("date").value;
+let price = Number(document.getElementById("class").value);
+let seats = Number(document.getElementById("seats").value);
+
+if (!name || !from || !to || !date || seats < 1) {
+alert("Enter all details");
+return;
+}
+let ticket = "FL" + Math.floor(10000 + Math.random() * 90000);
+document.getElementById("result").innerHTML =
+"Flight Booked Successfully!" +
+"<br>Passenger: " + name +
+"<br>Route: " + from + " to " + to +
+"<br>Ticket No: " + ticket +
+"<br>Total Fare: Rs." + price * seats;
+}
+</script>
+</body>
+</html>

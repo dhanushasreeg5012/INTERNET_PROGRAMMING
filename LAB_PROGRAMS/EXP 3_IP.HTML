@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bus Ticket Booking</title>
+<style>
+body { font-family: Arial; text-align: center; background: #eef2f5; }
+.box { background: white; padding: 20px; margin: 30px auto; width: 320px; }
+input, select, button { padding: 10px; margin: 7px; }
+</style>
+</head>
+<body>
+<h1>Online Bus Ticket Booking</h1>
+<div class="box">
+<input id="name" placeholder="Passenger Name"><br>
+<input id="from" placeholder="From"><br>
+<input id="to" placeholder="To"><br>
+<input id="date" type="date"><br>
+<select id="bus">
+<option value="500">AC Bus - Rs.500</option>
+<option value="300">Sleeper Bus - Rs.300</option>
+<option value="700">Volvo Bus - Rs.700</option>
+</select><br>
+<input id="seats" type="number" min="1" value="1" placeholder="Seats"><br>
+<button onclick="book()">Book Ticket</button>
+<p id="result"></p>
+</div>
+<script>
+function book() {
+let name = document.getElementById("name").value;
+let from = document.getElementById("from").value;
+let to = document.getElementById("to").value;
+let date = document.getElementById("date").value;
+let seats = Number(document.getElementById("seats").value);
+let price = Number(document.getElementById("bus").value);
+
+if (!name || !from || !to || !date || seats < 1) {
+alert("Enter all details");
+return;
+}
+document.getElementById("result").innerHTML =
+"Ticket Booked Successfully!" +
+"<br>Passenger: " + name +
+"<br>Route: " + from + " to " + to +
+"<br>Total: Rs." + price * seats;
+}
+</script>
+</body>
+</html>
