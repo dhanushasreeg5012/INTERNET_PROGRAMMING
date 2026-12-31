@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Traffic Penalty System</title>
+<style>
+body{text-align:center;font-family:Arial;background:#e6f2ff}
+h1{color:darkblue}
+input,button{padding:10px;margin:10px}
+button{background:darkblue;color:white}
+</style>
+</head>
+<body>
+
+<h1>Traffic Penalty Management</h1>
+<h2>Register Traffic Violation</h2>
+
+<input id="vehicle" placeholder="Vehicle Number"><br>
+<input id="violation" placeholder="Violation Details"><br>
+<input id="fine" type="number" placeholder="Fine Amount"><br>
+
+<button onclick="submitCase()">Submit Challan</button>
+
+<h3 id="result"></h3>
+
+<script>
+function submitCase(){
+let vehicle=document.getElementById("vehicle").value;
+let violation=document.getElementById("violation").value;
+let fine=document.getElementById("fine").value;
+
+if(!vehicle || !violation || !fine){
+alert("Enter all details");
+return;
+}
+
+document.getElementById("result").innerHTML=
+"Challan Created Successfully!<br>"+
+"Vehicle: "+vehicle+"<br>"+
+"Violation: "+violation+"<br>"+
+"Fine Amount: Rs. "+fine;
+}
+</script>
+</body>
+</html>

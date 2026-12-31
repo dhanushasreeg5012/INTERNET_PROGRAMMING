@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Event Registration</title>
+<style>
+body{text-align:center;font-family:Arial;background:#f0e6ff}
+h1{color:purple}
+section{background:white;padding:15px;margin:15px}
+input,button{padding:10px;margin:10px}
+button{background:purple;color:white}
+</style>
+</head>
+<body>
+
+<h1>Annual Technology Event</h1>
+
+<section>
+<h2>Event Details</h2>
+<p>Speaker: Dr. Kumar</p>
+<p>Venue: College Auditorium</p>
+<p>Date: 15-01-2027</p>
+<p>Purpose: To develop technical knowledge.</p>
+</section>
+
+<h2>Register for Event</h2>
+
+<form onsubmit="register(event)">
+<input id="name" placeholder="Your Name" required><br>
+<input id="email" type="email" placeholder="Email Address" required><br>
+<button type="submit">Register Now</button>
+</form>
+
+<h3 id="result"></h3>
+
+<script>
+function register(event){
+event.preventDefault();
+
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+
+document.getElementById("result").innerHTML=
+"Registration Successful!<br>"+
+"Name: "+name+"<br>"+
+"Email: "+email;
+}
+</script>
+
+</body>
+</html>

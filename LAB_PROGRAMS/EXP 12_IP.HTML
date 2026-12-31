@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>InsureEasy</title>
+<style>
+body {font-family:Arial;text-align:center;background:#e6ffe6;}
+h1 {color:green;}
+input,select,button {padding:10px;margin:10px;}
+button {background:green;color:white;}
+</style>
+</head>
+<body>
+
+<h1>InsureEasy Insurance</h1>
+<h2>Insurance Registration</h2>
+
+<form onsubmit="register(event)">
+<input id="name" placeholder="Customer Name" required><br>
+
+<input id="phone" placeholder="Phone Number" required><br>
+
+<select id="policy">
+<option>Health Insurance</option>
+<option>Vehicle Insurance</option>
+<option>Home Insurance</option>
+</select><br>
+
+<input type="number" id="amount" placeholder="Premium Amount" required><br>
+
+<button type="submit">Submit Policy</button>
+</form>
+
+<h3 id="result"></h3>
+
+<script>
+function register(event) {
+event.preventDefault();
+
+let name = document.getElementById("name").value;
+let policy = document.getElementById("policy").value;
+let amount = document.getElementById("amount").value;
+
+document.getElementById("result").innerHTML =
+"Policy Registered Successfully!<br>" +
+"Customer: " + name + "<br>" +
+"Policy: " + policy + "<br>" +
+"Premium: Rs. " + amount;
+}
+</script>
+
+</body>
+</html>

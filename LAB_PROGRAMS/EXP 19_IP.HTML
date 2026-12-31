@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>VetCure</title>
+<style>
+body {font-family:Arial;text-align:center;background:#f0fff0;}
+h1 {color:green;}
+input,textarea,button {padding:10px;margin:10px;}
+button {background:green;color:white;}
+</style>
+</head>
+<body>
+
+<h1>VetCure</h1>
+<h2>Animal Health Consultation</h2>
+
+<form onsubmit="submitForm(event)">
+
+<input id="name" placeholder="Farmer Name" required><br>
+
+<input id="animal" placeholder="Animal Name" required><br>
+
+<textarea id="symptoms" placeholder="Enter Animal Symptoms" required></textarea><br>
+
+<button type="submit">Submit Complaint</button>
+
+</form>
+
+<h3 id="result"></h3>
+
+<script>
+function submitForm(event) {
+event.preventDefault();
+
+let name = document.getElementById("name").value;
+let animal = document.getElementById("animal").value;
+let symptoms = document.getElementById("symptoms").value;
+
+document.getElementById("result").innerHTML =
+"Consultation Request Submitted!<br>" +
+"Farmer: " + name + "<br>" +
+"Animal: " + animal + "<br>" +
+"Symptoms: " + symptoms + "<br>" +
+"Status: Waiting for Doctor Response";
+}
+</script>
+
+</body>
+</html>

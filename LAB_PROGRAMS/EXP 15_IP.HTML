@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>EasyToll</title>
+<style>
+body {font-family:Arial;text-align:center;background:#e6f7ff;}
+h1 {color:blue;}
+input,button {padding:10px;margin:10px;}
+button {background:blue;color:white;}
+</style>
+</head>
+<body>
+
+<h1>EasyToll Payment System</h1>
+<h2>Online Toll Payment</h2>
+
+<input id="vehicle" placeholder="Vehicle Number"><br>
+<input id="amount" type="number" placeholder="Toll Amount"><br>
+
+<button onclick="pay()">Pay Toll</button>
+
+<h3 id="result"></h3>
+
+<script>
+function pay() {
+let vehicle = document.getElementById("vehicle").value;
+let amount = document.getElementById("amount").value;
+
+if(!vehicle || !amount || Number(amount) <= 0) {
+alert("Enter valid details");
+return;
+}
+
+document.getElementById("result").innerHTML =
+"Payment Successful!<br>" +
+"Vehicle Number: " + vehicle + "<br>" +
+"Amount Paid: Rs. " + amount + "<br>" +
+"Your toll payment is completed.";
+}
+</script>
+
+</body>
+</html>

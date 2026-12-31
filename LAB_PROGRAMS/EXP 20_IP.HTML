@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>RentRide</title>
+<style>
+body {font-family:Arial;text-align:center;background:#e6f7ff;}
+h1 {color:blue;}
+input,select,button {padding:10px;margin:10px;}
+button {background:blue;color:white;}
+</style>
+</head>
+<body>
+
+<h1>RentRide</h1>
+<h2>Online Vehicle Rental</h2>
+
+<form onsubmit="book(event)">
+
+<input id="name" placeholder="Customer Name" required><br>
+
+<input id="address" placeholder="Address" required><br>
+
+<select id="vehicle">
+<option>Car - Rs. 2000/day</option>
+<option>Bike - Rs. 500/day</option>
+<option>SUV - Rs. 3000/day</option>
+</select><br>
+
+<input type="number" id="days" placeholder="Number of Days" min="1" required><br>
+
+<button type="submit">Book Vehicle</button>
+
+</form>
+
+<h3 id="result"></h3>
+
+<script>
+function book(event) {
+event.preventDefault();
+
+let name = document.getElementById("name").value;
+let address = document.getElementById("address").value;
+let vehicle = document.getElementById("vehicle").value;
+let days = Number(document.getElementById("days").value);
+
+let price = 0;
+
+if(vehicle.includes("Car")) {
+price = 2000;
+} else if(vehicle.includes("Bike")) {
+price = 500;
+} else {
+price = 3000;
+}
+
+let total = price * days;
+
+document.getElementById("result").innerHTML =
+"Vehicle Booked Successfully!<br>" +
+"Customer: " + name + "<br>" +
+"Address: " + address + "<br>" +
+"Vehicle: " + vehicle + "<br>" +
+"Days: " + days + "<br>" +
+"Total Amount: Rs. " + total;
+}
+</script>
+
+</body>
+</html>

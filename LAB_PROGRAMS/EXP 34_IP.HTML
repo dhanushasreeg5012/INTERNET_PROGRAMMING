@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>LearnWell Tuition Centre</title>
+<style>
+body{font-family:Arial;background:#f1f6ff;margin:20px}
+header{background:#244b91;color:white;padding:20px;text-align:center}
+section{background:white;padding:15px;margin:12px}
+input,select,button{padding:9px;margin:6px}
+button{background:#244b91;color:white}
+</style>
+</head>
+<body>
+<header><h1>LearnWell Tuition Centre</h1>
+<p>Learn Today, Succeed Tomorrow</p></header>
+
+<section><h2>Announcements</h2>
+<p>Admissions are open for new students.</p>
+<p>New classes begin in January.</p></section>
+
+<section><h2>Admin Registration</h2>
+<input placeholder="Admin Name">
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+<button>Register</button><button>Login</button></section>
+
+<section><h2>Teacher Registration</h2>
+<input placeholder="Teacher Name">
+<input placeholder="Subject">
+<input type="email" placeholder="Email">
+<button>Register</button><button>Login</button></section>
+
+<section><h2>Student Registration</h2>
+<input id="student" placeholder="Student Name">
+<input placeholder="Class">
+<input type="number" placeholder="Fees Paid">
+<button onclick="registerStudent()">Register</button>
+<p id="studentResult"></p></section>
+
+<section><h2>Subjects and Fees</h2>
+<p>Mathematics - 3 Months - ₹3000</p>
+<p>Science - 3 Months - ₹2500</p>
+<p>English - 3 Months - ₹2000</p></section>
+
+<section><h2>Tuition Availability</h2>
+<select><option>Online Tuition</option>
+<option>Offline Tuition</option></select>
+<button>Submit</button></section>
+
+<section><h2>Student Reports</h2>
+<p>Monthly Fees Report | Yearly Fees Report</p>
+<p>Student Feedback Report</p>
+</section>
+
+<script>
+function registerStudent(){
+document.getElementById("studentResult").innerText=
+"Student "+student.value+" registered successfully.";
+}
+</script>
+</body>
+</html>

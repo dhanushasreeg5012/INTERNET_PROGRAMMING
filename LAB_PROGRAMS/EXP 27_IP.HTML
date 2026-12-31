@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bus Pass Management</title>
+<style>
+body{text-align:center;font-family:Arial;background:#e6f7ff}
+h1{color:blue}
+input,select,button{padding:10px;margin:10px}
+button{background:blue;color:white}
+</style>
+</head>
+<body>
+
+<h1>Online Bus Pass System</h1>
+<h2>Apply for Bus Pass</h2>
+
+<form onsubmit="apply(event)">
+<input id="name" placeholder="Student Name" required><br>
+
+<input id="school" placeholder="School Name" required><br>
+
+<select id="type">
+<option>Student Pass</option>
+<option>Route Pass</option>
+</select><br>
+
+<input id="route" placeholder="Bus Route" required><br>
+
+<button type="submit">Apply Bus Pass</button>
+</form>
+
+<h3 id="result"></h3>
+
+<script>
+function apply(event){
+event.preventDefault();
+
+let name=document.getElementById("name").value;
+let school=document.getElementById("school").value;
+let type=document.getElementById("type").value;
+let route=document.getElementById("route").value;
+
+document.getElementById("result").innerHTML=
+"Bus Pass Applied Successfully!<br>"+
+"Name: "+name+"<br>"+
+"School: "+school+"<br>"+
+"Pass Type: "+type+"<br>"+
+"Route: "+route;
+}
+</script>
+</body>
+</html>

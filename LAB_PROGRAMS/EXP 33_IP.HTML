@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>KodaikanalEats</title>
+<style>
+body{font-family:Arial;background:#fff5ed;margin:20px}
+header{background:#a34b20;color:white;padding:20px;text-align:center}
+section{background:white;padding:15px;margin:12px}
+input,select,button{padding:9px;margin:6px}
+button{background:#a34b20;color:white}
+</style>
+</head>
+<body>
+<header><h1>KodaikanalEats</h1>
+<p>Discover and Book Restaurants</p></header>
+
+<section><h2>Restaurants</h2>
+<p>Indian Restaurant - ₹500 per person</p>
+<p>Multi Cuisine - ₹700 per person</p>
+<p>Family Restaurant - ₹400 per person</p></section>
+
+<section><h2>Admin Login and Registration</h2>
+<input placeholder="Admin Name">
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+<button>Register</button><button>Login</button></section>
+
+<section><h2>Restaurant / Room Availability</h2>
+<p>Single Room - ₹1000</p>
+<p>Double Room - ₹1800</p>
+<p>Deluxe Room - ₹2500</p>
+<p>Availability: Subject to confirmation</p></section>
+
+<section><h2>Online Booking</h2>
+<input id="name" placeholder="Customer Name">
+<input type="date" id="date">
+<input type="time" id="time">
+<select id="type">
+<option>Single Room</option>
+<option>Double Room</option>
+<option>Deluxe Room</option>
+</select>
+<select id="season">
+<option>Seasonal</option>
+<option>Non-seasonal</option>
+</select>
+<button onclick="book()">Book Now</button>
+<p id="result"></p></section>
+
+<section><h2>Staff Availability</h2>
+<p>Room boys and restaurant staff details are maintained by the administrator.</p></section>
+
+<section><h2>Contact Us</h2>
+<p>Email: support@kodaikanaleats.example</p></section>
+
+<script>
+function book(){
+document.getElementById("result").innerText=
+"Booking request received for "+name.value+
+" on "+date.value+" at "+time.value+
+". Room: "+type.value+".";
+}
+</script>
+</body>
+</html>

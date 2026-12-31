@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>VoteOnline</title>
+<style>
+body {font-family:Arial;text-align:center;background:#e6f0ff;}
+h1 {color:blue;}
+button {background:blue;color:white;padding:10px;}
+</style>
+</head>
+<body>
+
+<h1>VoteOnline</h1>
+<h2>Online Voting System</h2>
+
+<input id="voter" placeholder="Enter Voter ID"><br><br>
+
+<h3>Select Your Candidate</h3>
+
+<input type="radio" name="candidate" value="Candidate A">
+Candidate A<br>
+
+<input type="radio" name="candidate" value="Candidate B">
+Candidate B<br>
+
+<input type="radio" name="candidate" value="Candidate C">
+Candidate C<br><br>
+
+<button onclick="vote()">Submit Vote</button>
+
+<h3 id="result"></h3>
+
+<script>
+function vote() {
+let voter = document.getElementById("voter").value;
+let selected = document.querySelector('input[name="candidate"]:checked');
+
+if(!voter || !selected) {
+alert("Enter Voter ID and select candidate");
+return;
+}
+
+document.getElementById("result").innerHTML =
+"Vote Submitted Successfully!<br>" +
+"Voter ID: " + voter + "<br>" +
+"Candidate: " + selected.value;
+}
+</script>
+
+</body>
+</html>

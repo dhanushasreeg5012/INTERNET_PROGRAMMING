@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Online Shopping Store</title>
+<style>
+body{font-family:Arial;background:#f2f2f2;margin:20px}
+header{background:#193b68;color:white;text-align:center;padding:20px}
+section{background:white;padding:15px;margin:12px}
+input,button{padding:9px;margin:6px}
+button{background:#193b68;color:white}
+</style>
+</head>
+<body>
+<header>
+<h1>ONLINE SHOPPING STORE</h1>
+<p>Shop Your Favourite Products</p>
+</header>
+
+<section><h2>Home</h2>
+<input id="search" placeholder="Search Products">
+<button onclick="searchProduct()">Search</button>
+<p id="searchResult"></p></section>
+
+<section><h2>Product Listings</h2>
+<p>Laptop - ₹40000</p>
+<button onclick="add('Laptop',40000)">Add to Cart</button>
+<p>Mobile - ₹15000</p>
+<button onclick="add('Mobile',15000)">Add to Cart</button>
+<p>Headphones - ₹2000</p>
+<button onclick="add('Headphones',2000)">Add to Cart</button>
+</section>
+
+<section><h2>Shopping Cart</h2>
+<p id="cart">Cart is empty</p>
+<p id="total">Total: ₹0</p>
+<button onclick="clearCart()">Clear Cart</button></section>
+
+<section><h2>Checkout</h2>
+<input id="customer" placeholder="Customer Name">
+<input placeholder="Delivery Address">
+<input type="tel" placeholder="Phone Number">
+<button onclick="checkout()">Place Order</button>
+<p id="orderResult"></p></section>
+
+<section><h2>About Us</h2>
+<p>We provide quality products at affordable prices.</p></section>
+
+<section><h2>Contact Us</h2>
+<p>Email: support@shopping.example</p>
+</section>
+
+<script>
+let total=0;
+let items=[];
+
+function add(name,price){
+items.push(name+" - ₹"+price);
+total+=price;
+document.getElementById("cart").innerText=
+items.join(", ");
+document.getElementById("total").innerText=
+"Total: ₹"+total;
+}
+function clearCart(){
+items=[];
+total=0;
+document.getElementById("cart").innerText="Cart is empty";
+document.getElementById("total").innerText="Total: ₹0";
+}
+function searchProduct(){
+document.getElementById("searchResult").innerText=
+"Searching for "+search.value;
+}
+function checkout(){
+if(items.length===0){
+document.getElementById("orderResult").innerText=
+"Please add a product to the cart.";
+return;
+}
+document.getElementById("orderResult").innerText=
+"Thank you "+customer.value+
+"! Your order request is received. Total: ₹"+total;
+}
+</script>
+</body>
+</html>

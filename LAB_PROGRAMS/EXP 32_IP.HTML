@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ram Infotech</title>
+<style>
+body{font-family:Arial;background:#eef3ff;margin:20px}
+header{background:#173c70;color:white;text-align:center;padding:20px}
+section{background:white;padding:15px;margin:12px}
+input,select,button{padding:9px;margin:6px}
+button{background:#173c70;color:white}
+</style>
+</head>
+<body>
+<header><h1>RAM INFOTECH</h1>
+<p>Laptop Sales and Services</p></header>
+
+<nav><a href="#home">Home</a> |
+<a href="#sales">Sales</a> |
+<a href="#service">Services</a> |
+<a href="#customer">Customer</a></nav>
+
+<section id="home"><h2>Welcome to Ram Infotech</h2>
+<p>Buy laptops and get reliable laptop services.</p></section>
+
+<section><h2>Admin Registration and Login</h2>
+<input placeholder="Admin Name">
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+<button>Register</button>
+<button>Login</button></section>
+
+<section id="sales"><h2>Laptop Details</h2>
+<ul><li>Dell - i5, 8GB RAM</li>
+<li>HP - i7, 16GB RAM</li>
+<li>Lenovo - i5, 512GB SSD</li></ul>
+</section>
+
+<section id="service"><h2>Laptop Services</h2>
+<p>Screen replacement, keyboard repair, software installation and hardware repair.</p>
+<input id="serviceName" placeholder="Customer Name">
+<input id="problem" placeholder="Laptop Problem">
+<button onclick="bookService()">Book Service</button>
+<p id="serviceResult"></p></section>
+
+<section id="customer"><h2>Customer Purchase Details</h2>
+<input id="cust" placeholder="Customer Name">
+<select id="model"><option>Dell</option><option>HP</option>
+<option>Lenovo</option></select>
+<button onclick="purchase()">Purchase</button>
+<p id="purchaseResult"></p></section>
+
+<section><h2>Laptop Rental Agreement</h2>
+<input placeholder="Customer Name">
+<input type="date">
+<input type="number" placeholder="Rental Days">
+<button>Submit Agreement</button></section>
+
+<section><h2>Shop Stock Maintenance</h2>
+<input placeholder="Laptop Model">
+<input type="number" placeholder="Available Quantity">
+<button>Add Stock</button></section>
+
+<script>
+function bookService(){
+document.getElementById("serviceResult").innerText=
+"Service booked for "+serviceName.value+" - "+problem.value;
+}
+function purchase(){
+document.getElementById("purchaseResult").innerText=
+"Purchase request received for "+model.value+
+" by "+cust.value;
+}
+</script>
+</body>
+</html>

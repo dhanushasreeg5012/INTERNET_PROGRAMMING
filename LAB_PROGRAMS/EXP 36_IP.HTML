@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>EduConnect</title>
+<style>
+body{font-family:Arial;background:#f2f7ff;margin:20px}
+header{background:#304c91;color:white;text-align:center;padding:20px}
+section{background:white;padding:15px;margin:12px}
+input,select,button{padding:9px;margin:6px}
+button{background:#304c91;color:white}
+</style>
+</head>
+<body>
+<header>
+<h1>EduConnect</h1>
+<p>Learn Anytime, Anywhere</p>
+</header>
+
+<section><h2>Home</h2>
+<p>Welcome to EduConnect Online Learning Platform.</p>
+<p>Live Classes | Recorded Videos | Study Materials</p></section>
+
+<section><h2>Student Registration</h2>
+<input id="student" placeholder="Student Name">
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+<button onclick="studentReg()">Register</button>
+<p id="studentResult"></p></section>
+
+<section><h2>Teacher Registration</h2>
+<input id="teacher" placeholder="Teacher Name">
+<input type="email" placeholder="Email">
+<input placeholder="Qualification">
+<button onclick="teacherReg()">Register</button>
+<p id="teacherResult"></p></section>
+
+<section><h2>Subject Allocation</h2>
+<select id="subject">
+<option>Mathematics</option>
+<option>Computer Science</option>
+<option>English</option>
+<option>Physics</option>
+</select>
+<button onclick="allocate()">Select Subject</button>
+<p id="subjectResult"></p></section>
+
+<section><h2>Time Management</h2>
+<input type="date" id="date">
+<input type="time" id="time">
+<button onclick="schedule()">Schedule Class</button>
+<p id="scheduleResult"></p></section>
+
+<section><h2>Learning Resources</h2>
+<p>Video Lectures | Online Quiz | Assignments | Discussion Forum</p></section>
+
+<script>
+function studentReg(){
+document.getElementById("studentResult").innerText=
+"Student "+student.value+" registered successfully.";
+}
+function teacherReg(){
+document.getElementById("teacherResult").innerText=
+"Teacher "+teacher.value+" registered successfully.";
+}
+function allocate(){
+document.getElementById("subjectResult").innerText=
+"Subject selected: "+subject.value;
+}
+function schedule(){
+document.getElementById("scheduleResult").innerText=
+"Class scheduled on "+date.value+" at "+time.value;
+}
+</script>
+</body>
+</html>

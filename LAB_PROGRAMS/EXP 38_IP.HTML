@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>MyProfessionalShowcase</title>
+<style>
+body{font-family:Arial;background:#f0f3f7;margin:20px}
+header{background:#222f50;color:white;text-align:center;padding:25px}
+section{background:white;padding:18px;margin:12px}
+input,textarea,button{padding:9px;margin:6px}
+button{background:#222f50;color:white}
+</style>
+</head>
+<body>
+<header>
+<h1>My Professional Showcase</h1>
+<p>Welcome to My Portfolio</p>
+<h3>Student | Web Developer | Programmer</h3>
+</header>
+
+<section><h2>Home</h2>
+<p>Hello! I am a passionate learner interested in technology and web development.</p></section>
+
+<section><h2>About Me</h2>
+<p>I am interested in programming, designing and developing websites.</p>
+<p>Education: Computer Science</p></section>
+
+<section><h2>My Skills</h2>
+<ul><li>HTML</li><li>CSS</li><li>JavaScript</li>
+<li>Python</li></ul></section>
+
+<section><h2>My Projects</h2>
+<p>1. Online Shopping Website</p>
+<p>2. Student Management System</p>
+<p>3. Portfolio Website</p></section>
+
+<section><h2>Resume</h2>
+<p>Education, Skills and Achievements</p>
+<a href="resume.pdf" download>Download Resume</a></section>
+
+<section><h2>Blog</h2>
+<p>Sharing my learning experiences and technical articles.</p></section>
+
+<section><h2>Contact Me</h2>
+<input id="name" placeholder="Your Name">
+<input type="email" placeholder="Email">
+<textarea placeholder="Your Message"></textarea>
+<button onclick="send()">Send Message</button>
+<p id="result"></p></section>
+
+<script>
+function send(){
+document.getElementById("result").innerText=
+"Thank you "+name.value+". Your message is ready.";
+}
+</script>
+</body>
+</html>

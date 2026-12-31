@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>ReNewMarket</title>
+<style>
+body {font-family:Arial;text-align:center;background:#f0fff0;}
+h1 {color:green;}
+input,button {padding:10px;margin:10px;}
+button {background:green;color:white;}
+.box {background:white;padding:15px;margin:10px;}
+</style>
+</head>
+<body>
+
+<h1>ReNewMarket</h1>
+<h2>Buy and Sell Second-Hand Products</h2>
+
+<input id="product" placeholder="Product Name"><br>
+<input id="price" type="number" placeholder="Product Price"><br>
+
+<button onclick="addProduct()">Add Product</button>
+
+<div id="result"></div>
+
+<script>
+function addProduct() {
+let product = document.getElementById("product").value;
+let price = document.getElementById("price").value;
+
+if(!product || !price) {
+alert("Enter product details");
+return;
+}
+
+document.getElementById("result").innerHTML +=
+"<div class='box'><h3>" + product +
+"</h3>Price: Rs. " + price + "</div>";
+
+}
+</script>
+
+</body>
+</html>

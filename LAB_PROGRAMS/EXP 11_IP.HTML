@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Home Finder</title>
+<style>
+body {font-family:Arial;text-align:center;background:#e6f2ff;}
+h1 {color:blue;}
+.box {background:white;padding:15px;margin:15px;}
+input,select,button {padding:10px;margin:8px;}
+button {background:blue;color:white;}
+</style>
+</head>
+<body>
+<h1>HOME FINDER</h1>
+<h2>Search Your Dream Property</h2>
+
+<input id="location" placeholder="Enter Location"><br>
+
+<select id="type">
+<option>House</option>
+<option>Land</option>
+<option>Apartment</option>
+</select><br>
+
+<input type="number" id="budget" placeholder="Enter Budget"><br>
+
+<button onclick="search()">Search Property</button>
+
+<div id="result"></div>
+
+<script>
+function search() {
+let location = document.getElementById("location").value;
+let type = document.getElementById("type").value;
+let budget = document.getElementById("budget").value;
+
+if(!location || !budget) {
+alert("Enter all details");
+return;
+}
+
+document.getElementById("result").innerHTML =
+"<h3>Property Search Result</h3>" +
+"Location: " + location + "<br>" +
+"Property Type: " + type + "<br>" +
+"Budget: Rs. " + budget + "<br>" +
+"<b>Property search completed!</b>";
+}
+</script>
+</body>
+</html>

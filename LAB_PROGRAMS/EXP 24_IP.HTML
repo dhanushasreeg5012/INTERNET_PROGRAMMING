@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Wanderlust Travels</title>
+<style>
+body{text-align:center;font-family:Arial;background:#e6f7ff}
+h1{color:blue}
+input,select,button{padding:10px;margin:10px}
+button{background:blue;color:white}
+</style>
+</head>
+<body>
+
+<h1>Wanderlust Travels</h1>
+<h2>Book Your Trip</h2>
+
+<form onsubmit="book(event)">
+<input id="name" placeholder="Customer Name" required><br>
+
+<select id="place">
+<option>Ooty</option>
+<option>Kodaikanal</option>
+<option>Goa</option>
+<option>Kerala</option>
+</select><br>
+
+<input type="date" id="date" required><br>
+
+<button type="submit">Book Now</button>
+</form>
+
+<h3 id="result"></h3>
+
+<script>
+function book(event){
+event.preventDefault();
+
+let name=document.getElementById("name").value;
+let place=document.getElementById("place").value;
+let date=document.getElementById("date").value;
+
+document.getElementById("result").innerHTML=
+"Travel Booking Successful!<br>"+
+"Name: "+name+"<br>"+
+"Destination: "+place+"<br>"+
+"Travel Date: "+date;
+}
+</script>
+</body>
+</html>

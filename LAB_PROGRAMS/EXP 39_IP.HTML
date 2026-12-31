@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Gourmet Haven</title>
+<style>
+body{font-family:Arial;background:#fff5ed;margin:20px}
+header{background:#542b20;color:white;text-align:center;padding:25px}
+section{background:white;padding:15px;margin:12px}
+input,select,button,textarea{padding:9px;margin:6px}
+button{background:#542b20;color:white}
+</style>
+</head>
+<body>
+<header>
+<h1>GOURMET HAVEN</h1>
+<p>Enjoy Delicious Food and Wonderful Dining</p>
+</header>
+
+<section><h2>Home</h2>
+<p>Welcome to Gourmet Haven Restaurant.</p>
+<p>Experience delicious food and excellent service.</p></section>
+
+<section><h2>Our Menu</h2>
+<h3>Starters</h3>
+<p>Vegetable Soup - ₹120</p>
+<p>Paneer Tikka - ₹180</p>
+<h3>Main Course</h3>
+<p>Veg Biryani - ₹200</p>
+<p>Paneer Butter Masala - ₹250</p>
+<h3>Desserts</h3>
+<p>Ice Cream - ₹100</p></section>
+
+<section><h2>About Us</h2>
+<p>Gourmet Haven provides delicious meals prepared with quality ingredients.</p></section>
+
+<section><h2>Table Reservation</h2>
+<input id="name" placeholder="Customer Name">
+<input type="date" id="date">
+<input type="time" id="time">
+<input type="number" id="guests" placeholder="Number of Guests">
+<button onclick="reserve()">Book Table</button>
+<p id="result"></p></section>
+
+<section><h2>Special Offers</h2>
+<p>10% discount on selected family meals.</p></section>
+
+<section><h2>Customer Reviews</h2>
+<p>"Excellent food and good service."</p>
+<p>"Wonderful restaurant experience."</p></section>
+
+<section><h2>Contact Us</h2>
+<p>Phone: 9876543210</p>
+<p>Email: gourmet@example.com</p>
+<textarea placeholder="Enter your message"></textarea>
+<button>Submit</button></section>
+
+<script>
+function reserve(){
+document.getElementById("result").innerText=
+"Table reservation request received for "+name.value+
+" on "+date.value+" at "+time.value+
+" for "+guests.value+" guests.";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>BlossomGifts</title>
+<style>
+body {font-family:Arial;text-align:center;background:#fff0f5;}
+h1 {color:deeppink;}
+.product {display:inline-block;background:white;padding:15px;margin:10px;}
+button {background:deeppink;color:white;padding:10px;}
+</style>
+</head>
+<body>
+
+<h1>BlossomGifts</h1>
+<h2>Flowers and Gifts</h2>
+
+<div class="product">
+<h3>Rose Bouquet</h3>
+<p>Price: Rs. 500</p>
+<button onclick="add(500)">Add to Cart</button>
+</div>
+
+<div class="product">
+<h3>Gift Box</h3>
+<p>Price: Rs. 800</p>
+<button onclick="add(800)">Add to Cart</button>
+</div>
+
+<div class="product">
+<h3>Flower Basket</h3>
+<p>Price: Rs. 1000</p>
+<button onclick="add(1000)">Add to Cart</button>
+</div>
+
+<h2 id="total">Total: Rs. 0</h2>
+<button onclick="order()">Place Order</button>
+
+<h3 id="result"></h3>
+
+<script>
+let total = 0;
+
+function add(price) {
+total += price;
+document.getElementById("total").innerHTML =
+"Total: Rs. " + total;
+}
+
+function order() {
+if(total == 0) {
+alert("Please select a gift");
+} else {
+document.getElementById("result").innerHTML =
+"Your gift order placed successfully!";
+}
+}
+</script>
+
+</body>
+</html>

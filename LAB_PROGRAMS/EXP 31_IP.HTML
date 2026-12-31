@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ko-Matha Dairy Farm</title>
+<style>
+body{font-family:Arial;background:#f4fff0;margin:20px}
+header{background:green;color:white;padding:20px;text-align:center}
+nav a{margin:12px;color:green}
+section{background:white;padding:15px;margin:12px;border-radius:8px}
+input,select,button{padding:9px;margin:6px}
+button{background:green;color:white;border:0}
+</style>
+</head>
+<body>
+<header>
+<h1>Ko-Matha Dairy Farm</h1>
+<p>Fresh and Healthy Dairy Products</p>
+</header>
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#admin">Admin</a>
+<a href="#stock">Stock</a>
+<a href="#order">Order</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section id="home"><h2>Welcome to Ko-Matha Dairy Farm</h2>
+<p>We provide fresh and quality dairy products.</p></section>
+
+<section id="products"><h2>Our Products</h2>
+<ul><li>Fresh Milk - ₹60</li><li>Curd - ₹40</li>
+<li>Butter - ₹100</li><li>Ghee - ₹250</li>
+<li>Cova Sweet - ₹150</li></ul></section>
+
+<section id="admin"><h2>Administrator Registration</h2>
+<form>
+<input placeholder="Admin Name" required>
+<input type="email" placeholder="Email" required>
+<input type="password" placeholder="Password" required>
+<button>Register</button>
+</form>
+<h3>Admin Login</h3>
+<input placeholder="Username">
+<input type="password" placeholder="Password">
+<button>Login</button></section>
+
+<section id="stock"><h2>Stock Entry</h2>
+<input id="item" placeholder="Product Name">
+<input id="qty" type="number" placeholder="Quantity">
+<button onclick="stockEntry()">Add Stock</button>
+<p id="stockResult"></p>
+<p>Reports: Daily | Monthly | Yearly</p></section>
+
+<section id="order"><h2>Customer Online Order</h2>
+<input id="customer" placeholder="Customer Name">
+<select id="product">
+<option>Milk</option><option>Curd</option>
+<option>Butter</option><option>Ghee</option>
+<option>Cova Sweet</option>
+</select>
+<input id="quantity" type="number" placeholder="Quantity">
+<button onclick="placeOrder()">Place Order</button>
+<p id="orderResult"></p></section>
+
+<section><h2>Milk Vendor and Cow Details</h2>
+<p>Vendor Name: Local Dairy Supplier</p>
+<p>Cow Details: Cow ID, Breed and Milk Production</p></section>
+
+<section id="contact"><h2>Contact Us</h2>
+<p>Email: komathadairy@example.com</p>
+<p>Phone: 9876543210</p></section>
+
+<script>
+function stockEntry(){
+document.getElementById("stockResult").innerText=
+"Stock added: "+item.value+" - "+qty.value;
+}
+function placeOrder(){
+document.getElementById("orderResult").innerText=
+"Thank you "+customer.value+
+"! Your "+quantity.value+" "+product.value+" order is received.";
+}
+</script>
+</body>
+</html>

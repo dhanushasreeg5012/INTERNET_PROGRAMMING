@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Blood Bank</title>
+<style>
+body{text-align:center;font-family:Arial;background:#ffe6e6}
+h1{color:red}
+input,select,button{padding:10px;margin:10px}
+button{background:red;color:white}
+</style>
+</head>
+<body>
+
+<h1>Blood Bank Management System</h1>
+<h2>Donor Registration</h2>
+
+<form onsubmit="register(event)">
+<input id="name" placeholder="Donor Name" required><br>
+
+<select id="blood">
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>O+</option>
+<option>O-</option>
+<option>AB+</option>
+<option>AB-</option>
+</select><br>
+
+<input id="phone" placeholder="Contact Number" required><br>
+
+<button type="submit">Register Donor</button>
+</form>
+
+<h3 id="result"></h3>
+
+<script>
+function register(event){
+event.preventDefault();
+
+let name=document.getElementById("name").value;
+let blood=document.getElementById("blood").value;
+let phone=document.getElementById("phone").value;
+
+document.getElementById("result").innerHTML=
+"Donor Registered Successfully!<br>"+
+"Name: "+name+"<br>"+
+"Blood Group: "+blood+"<br>"+
+"Phone: "+phone;
+}
+</script>
+</body>
+</html>

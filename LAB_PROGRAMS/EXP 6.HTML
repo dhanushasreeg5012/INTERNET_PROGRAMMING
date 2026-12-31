@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Cake Ordering</title>
+    <style>
+        body { font-family: Arial; background: #fff0f5; text-align: center; }
+        h1 { color: brown; }
+        .cake { background: white; padding: 15px; margin: 15px;
+                display: inline-block; border-radius: 10px; }
+        button { background: brown; color: white; padding: 10px; border: none; }
+    </style>
+</head>
+<body>
+    <h1>Online Cake Shop</h1>
+    <h2>Available Cakes</h2>
+
+    <div class="cake">
+        <h3>Chocolate Cake</h3>
+        <p>Price: Rs. 500</p>
+        <button onclick="order('Chocolate Cake')">Order</button>
+    </div>
+
+    <div class="cake">
+        <h3>Vanilla Cake</h3>
+        <p>Price: Rs. 400</p>
+        <button onclick="order('Vanilla Cake')">Order</button>
+    </div>
+
+    <div class="cake">
+        <h3>Black Forest Cake</h3>
+        <p>Price: Rs. 600</p>
+        <button onclick="order('Black Forest Cake')">Order</button>
+    </div>
+
+    <h2>Customer Details</h2>
+    <input type="text" id="name" placeholder="Enter Name"><br><br>
+    <input type="text" id="address" placeholder="Enter Address"><br><br>
+
+    <button onclick="placeOrder()">Place Order</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        let selectedCake = "";
+
+        function order(cake) {
+            selectedCake = cake;
+            alert(cake + " selected!");
+        }
+
+        function placeOrder() {
+            let name = document.getElementById("name").value;
+            let address = document.getElementById("address").value;
+
+            if (!name || !address || !selectedCake) {
+                alert("Please enter all details and select a cake.");
+            } else {
+                document.getElementById("result").innerHTML =
+                "Thank you " + name + "! Your " + selectedCake +
+                " order is confirmed. Delivery Address: " + address;
+            }
+        }
+    </script>
+</body>
+</html>

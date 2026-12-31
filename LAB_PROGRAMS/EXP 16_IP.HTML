@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>ComplainEase</title>
+<style>
+body {font-family:Arial;text-align:center;background:#fff5e6;}
+h1 {color:darkorange;}
+input,textarea,select,button {padding:10px;margin:10px;}
+button {background:darkorange;color:white;}
+</style>
+</head>
+<body>
+
+<h1>ComplainEase</h1>
+<h2>Register Your Complaint</h2>
+
+<form onsubmit="submitComplaint(event)">
+
+<input id="name" placeholder="Enter Name" required><br>
+
+<select id="category">
+<option>Electricity</option>
+<option>Water Supply</option>
+<option>Road Problem</option>
+<option>Other</option>
+</select><br>
+
+<textarea id="description" placeholder="Enter Complaint" required></textarea><br>
+
+<button type="submit">Submit Complaint</button>
+
+</form>
+
+<h3 id="result"></h3>
+
+<script>
+function submitComplaint(event) {
+event.preventDefault();
+
+let name = document.getElementById("name").value;
+let category = document.getElementById("category").value;
+let description = document.getElementById("description").value;
+
+document.getElementById("result").innerHTML =
+"Complaint Submitted Successfully!<br>" +
+"Name: " + name + "<br>" +
+"Category: " + category + "<br>" +
+"Complaint: " + description + "<br>" +
+"Status: Pending";
+}
+</script>
+
+</body>
+</html>

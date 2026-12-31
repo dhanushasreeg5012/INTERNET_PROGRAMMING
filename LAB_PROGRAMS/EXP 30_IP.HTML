@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>IJSSE Journal</title>
+<style>
+body{font-family:Arial;text-align:center;background:#e6f0ff}
+h1{color:darkblue}
+section{background:white;padding:15px;margin:15px}
+input,textarea,button{padding:10px;margin:10px}
+button{background:darkblue;color:white}
+</style>
+</head>
+<body>
+
+<h1>International Journal of Scientific
+and Social Excellence</h1>
+
+<h2>About Journal</h2>
+<p>Welcome to IJSSE Research Journal.</p>
+<p>Print ISSN: 2395-1443</p>
+<p>Online ISSN: 2395-1451</p>
+
+<section>
+<h2>For Authors</h2>
+<h3>Submit Manuscript</h3>
+
+<form onsubmit="submitPaper(event)">
+<input id="name" placeholder="Author Name" required><br>
+
+<input id="title" placeholder="Article Title" required><br>
+
+<input id="email" type="email" placeholder="Email Address" required><br>
+
+<button type="submit">Submit Article</button>
+</form>
+</section>
+
+<section>
+<h2>For Reviewers</h2>
+<p>Reviewer Registration and Login</p>
+</section>
+
+<section>
+<h2>For Editors</h2>
+<p>Editor Registration and Login</p>
+</section>
+
+<section>
+<h2>Contact Us</h2>
+<p>Email: ijsse@example.com</p>
+</section>
+
+<h3 id="result"></h3>
+
+<script>
+function submitPaper(event){
+event.preventDefault();
+
+let name=document.getElementById("name").value;
+let title=document.getElementById("title").value;
+let email=document.getElementById("email").value;
+
+document.getElementById("result").innerHTML=
+"Article Submitted Successfully!<br>"+
+"Author: "+name+"<br>"+
+"Article: "+title+"<br>"+
+"Email: "+email;
+}
+</script>
+
+</body>
+</html>

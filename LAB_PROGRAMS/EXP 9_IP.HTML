@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Electronic Shopping</title>
+    <style>
+        body { font-family: Arial; background: #f2f2f2; text-align: center; }
+        h1 { color: darkblue; }
+        .product { background: white; padding: 15px;
+                   margin: 15px; display: inline-block; }
+        button { background: darkblue; color: white; padding: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>TechSavvy Electronics Store</h1>
+    <h2>Available Products</h2>
+
+    <div class="product">
+        <h3>Mobile Phone</h3>
+        <p>Price: Rs. 15000</p>
+        <button onclick="add(15000)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <h3>Laptop</h3>
+        <p>Price: Rs. 45000</p>
+        <button onclick="add(45000)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <h3>Headphones</h3>
+        <p>Price: Rs. 2000</p>
+        <button onclick="add(2000)">Add to Cart</button>
+    </div>
+
+    <h2>Shopping Cart</h2>
+    <p id="count">Items: 0</p>
+    <h3 id="total">Total: Rs. 0</h3>
+
+    <button onclick="checkout()">Checkout</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        let total = 0;
+        let count = 0;
+
+        function add(price) {
+            total = total + price;
+            count++;
+
+            document.getElementById("count").innerHTML =
+            "Items: " + count;
+
+            document.getElementById("total").innerHTML =
+            "Total: Rs. " + total;
+        }
+
+        function checkout() {
+            if (count == 0) {
+                alert("Your cart is empty!");
+            } else {
+                document.getElementById("result").innerHTML =
+                "Order placed successfully! Total: Rs. " + total;
+            }
+        }
+    </script>
+
+</body>
+</html>

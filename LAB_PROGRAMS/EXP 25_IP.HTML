@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Vehicle Assistance</title>
+<style>
+body{text-align:center;font-family:Arial;background:#fff5e6}
+h1{color:darkorange}
+input,select,button{padding:10px;margin:10px}
+button{background:darkorange;color:white}
+</style>
+</head>
+<body>
+
+<h1>Roadside Vehicle Assistance</h1>
+<h2>Find Nearby Mechanic</h2>
+
+<input id="location" placeholder="Enter Your Location"><br>
+
+<select id="vehicle">
+<option>Car</option>
+<option>Bike</option>
+<option>Truck</option>
+</select><br>
+
+<button onclick="search()">Search Mechanic</button>
+
+<h3 id="result"></h3>
+
+<script>
+function search(){
+let location=document.getElementById("location").value;
+let vehicle=document.getElementById("vehicle").value;
+
+if(!location){
+alert("Enter your location");
+return;
+}
+
+document.getElementById("result").innerHTML=
+"Mechanic Available!<br>"+
+"Location: "+location+"<br>"+
+"Vehicle: "+vehicle+"<br>"+
+"Mechanic: Kumar<br>"+
+"Contact: 9876543210";
+}
+</script>
+</body>
+</html>

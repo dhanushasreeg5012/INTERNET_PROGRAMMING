@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Online Bus Pass System</title>
+<style>
+body{font-family:Arial;background:#eff8ff;margin:20px}
+header{background:#145a80;color:white;padding:20px;text-align:center}
+section{background:white;padding:15px;margin:12px}
+input,select,button{padding:9px;margin:6px}
+button{background:#145a80;color:white}
+</style>
+</head>
+<body>
+<header><h1>Online Bus Pass System</h1>
+<p>Easy and Smart Bus Travel</p></header>
+
+<section><h2>User Registration and Login</h2>
+<input placeholder="Candidate Name">
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+<input placeholder="Address">
+<input type="date" placeholder="Date of Birth">
+<button>Register</button><button>Login</button></section>
+
+<section><h2>Apply for Bus Pass</h2>
+<input id="candidate" placeholder="Candidate Name">
+<input placeholder="School / Organization Name">
+<input placeholder="From Location">
+<input placeholder="To Location">
+<select id="passType">
+<option>Student Pass</option>
+<option>Route Pass</option>
+</select>
+<select id="period">
+<option>Monthly</option><option>Quarterly</option>
+<option>Yearly</option></select>
+<button onclick="applyPass()">Apply Pass</button>
+<p id="result"></p></section>
+
+<section><h2>eWallet and Bus eTicket</h2>
+<input type="number" placeholder="Enter Amount">
+<button>Add Money</button>
+<button>Buy eTicket</button></section>
+
+<section><h2>Admin Management</h2>
+<p>Admin Login | Approve Pass | Create Bus Details | Route Information</p>
+<p>QR Code Generation | Conductor Login</p></section>
+
+<section><h2>Conductor</h2>
+<input placeholder="Bus Pass ID">
+<button>Verify Pass</button>
+<button>Verify Ticket</button>
+<p>Update Bus Location</p></section>
+
+<section><h2>Travel Information</h2>
+<p>Route: From Location to Destination</p>
+<p>Expected arrival time can be calculated using route and traffic information.</p></section>
+
+<script>
+function applyPass(){
+document.getElementById("result").innerText=
+"Bus pass application submitted by "+candidate.value+
+" for "+passType.value+".";
+}
+</script>
+</body>
+</html>

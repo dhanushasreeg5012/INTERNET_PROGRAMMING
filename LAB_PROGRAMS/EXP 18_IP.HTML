@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>AgriMart</title>
+<style>
+body {font-family:Arial;text-align:center;background:#f0ffe6;}
+h1 {color:green;}
+.product {background:white;padding:15px;margin:10px;display:inline-block;}
+button {background:green;color:white;padding:10px;}
+</style>
+</head>
+<body>
+
+<h1>AgriMart</h1>
+<h2>Agricultural Products</h2>
+
+<div class="product">
+<h3>Seeds</h3>
+<p>Price: Rs. 200</p>
+<button onclick="add(200)">Add to Cart</button>
+</div>
+
+<div class="product">
+<h3>Fertilizer</h3>
+<p>Price: Rs. 500</p>
+<button onclick="add(500)">Add to Cart</button>
+</div>
+
+<div class="product">
+<h3>Farming Tools</h3>
+<p>Price: Rs. 800</p>
+<button onclick="add(800)">Add to Cart</button>
+</div>
+
+<h2 id="total">Total: Rs. 0</h2>
+
+<button onclick="order()">Place Order</button>
+
+<h3 id="result"></h3>
+
+<script>
+let total = 0;
+
+function add(price) {
+total += price;
+document.getElementById("total").innerHTML =
+"Total: Rs. " + total;
+}
+
+function order() {
+if(total == 0) {
+alert("Please select a product");
+} else {
+document.getElementById("result").innerHTML =
+"Order placed successfully!";
+}
+}
+</script>
+
+</body>
+</html>

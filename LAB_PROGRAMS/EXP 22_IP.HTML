@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Waste Management</title>
+<style>
+body{text-align:center;font-family:Arial;background:#f0fff0}
+h1{color:green}
+input,textarea,button{padding:10px;margin:10px}
+button{background:green;color:white}
+</style>
+</head>
+<body>
+
+<h1>Smart Waste Management</h1>
+<h2>Register Garbage Complaint</h2>
+
+<form onsubmit="submitComplaint(event)">
+<input id="name" placeholder="Your Name" required><br>
+<input id="location" placeholder="Location" required><br>
+<textarea id="complaint" placeholder="Enter Complaint" required></textarea><br>
+<button type="submit">Submit Complaint</button>
+</form>
+
+<h3 id="result"></h3>
+
+<script>
+function submitComplaint(event){
+event.preventDefault();
+
+let name=document.getElementById("name").value;
+let location=document.getElementById("location").value;
+let complaint=document.getElementById("complaint").value;
+
+document.getElementById("result").innerHTML=
+"Complaint Registered Successfully!<br>"+
+"Name: "+name+"<br>"+
+"Location: "+location+"<br>"+
+"Complaint: "+complaint+"<br>"+
+"Status: Pending";
+}
+</script>
+</body>
+</html>
